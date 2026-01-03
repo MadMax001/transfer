@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: transfer
+  security:
+    user:
+      name: ${APP_USER:admin}
+      password: ${APP_PASSWORD:admin123}
+
+management:
+  endpoints:
+    web:
+      base-path: /727e8002-4dcf-4912-b688-f3bd629af4af
+      path-mapping:
+        health: check
+      exposure:
+        include: health
+  endpoint:
+    health:
+      enabled: true
+      show-details: always
+
+jwt:
+  secret: mySecretKeyForJWTTokenGenerationMustBeLongEnough
+  expiration: 1200000 # 20 минут в миллисекундах
